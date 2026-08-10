@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0b0e13;
+    color: #e7edf3;
+    background-image:
+      radial-gradient(900px 460px at 16% -8%, rgba(5,160,129,0.14), transparent 60%),
+      radial-gradient(820px 560px at 104% 18%, rgba(56,189,248,0.10), transparent 60%);
+    padding: 72px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 500;
+    color: #05a081; text-transform: uppercase; letter-spacing: 4px;
+  }
+  h1 {
+    font-family: 'Instrument Serif', serif; font-weight: 400;
+    font-size: 96px; line-height: 1.02; letter-spacing: -2px; margin-top: 28px;
+  }
+  h1 em { color: #05a081; font-style: italic; }
+  .lede {
+    font-size: 25px; color: #8b97a6; max-width: 720px; margin-top: 30px; line-height: 1.45;
+  }
+  .foot { display: flex; align-items: baseline; gap: 18px; }
+  .mark { font-family: 'Instrument Serif', serif; font-size: 40px; color: #05a081; letter-spacing: -0.5px; }
+  .by { font-family: 'JetBrains Mono', monospace; font-size: 17px; color: #8b97a6; letter-spacing: 1px; }
+  .url { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 17px; color: #8b97a6; letter-spacing: 1px; }
+  .lock { position: absolute; right: 84px; top: 78px; opacity: 0.9; }
+</style>
+</head>
+<body>
+  <svg class="lock" width="130" height="150" viewBox="0 0 130 150">
+    <path d="M40 66 V44 a25 25 0 0 1 50 0 V66"
+      fill="none" stroke="#05a081" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="26" y="66" width="78" height="62" rx="12"
+      fill="none" stroke="#38bdf8" stroke-width="8" stroke-linejoin="round" opacity="0.85"/>
+    <circle cx="65" cy="92" r="7" fill="#05a081"/>
+    <rect x="61" y="96" width="8" height="18" rx="4" fill="#05a081"/>
+  </svg>
+
+  <div>
+    <div class="eyebrow">sign in · sankhacooray</div>
+    <h1>One login for the<br><em>whole network</em>.</h1>
+    <div class="lede">A single Google sign-in gate shared across every sankhacooray sub-site.</div>
+  </div>
+
+  <div class="foot">
+    <span class="mark">auth</span>
+    <span class="by">Sankha Cooray</span>
+    <span class="url">auth.sankhacooray.com</span>
+  </div>
+</body>
+</html>
