@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,43 +28,100 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b0e13">
+<meta name="theme-color" content="#f3f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0e13" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="auth">
 
 <script src="https://accounts.google.com/gsi/client" async></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
+<script>(function(){try{var t=localStorage.getItem("sc-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <style>
+  /* Light + dark themes (ui-ux-style rule 23). Brand: teal accent + sky accent2. */
   :root {
-    --bg:#0b0e13; --panel:#151a22; --panel2:#1b212b; --line:#283039;
-    --text:#e7edf3; --muted:#8b97a6; --accent:#05a081; --accent2:#38bdf8;
-    --radius:16px; --shadow:0 20px 60px rgba(0,0,0,.45);
+    color-scheme: light;
+    --bg:#f3f6f8; --panel:#ffffff; --panel2:#ffffff; --field:#eef2f5; --line:#dde4ea;
+    --text:#14202b; --muted:#5d6b79; --accent:#048a6f; --accent2:#0284c7; --on-accent:#ffffff;
+    --accent-soft:rgba(4,138,111,.10); --ico-bg:rgba(2,132,199,.10); --card-hover:#f7fafb;
+    --glass:rgba(243,246,248,.78); --glow1:rgba(2,132,199,.08); --glow2:rgba(4,138,111,.08);
+    --err:#c0392b; --radius:16px; --shadow:0 10px 30px rgba(20,32,43,.08); --shadow-sm:0 2px 10px rgba(20,32,43,.06);
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg:#0b0e13; --panel:#151a22; --panel2:#1b212b; --field:#0f1319; --line:#283039;
+    --text:#e7edf3; --muted:#8b97a6; --accent:#05a081; --accent2:#38bdf8; --on-accent:#04231d;
+    --accent-soft:rgba(5,160,129,.16); --ico-bg:rgba(56,189,248,.12); --card-hover:#1f2631;
+    --glass:rgba(11,14,19,.72); --glow1:rgba(56,189,248,.10); --glow2:rgba(5,160,129,.12);
+    --err:#ff8f8f; --shadow:0 20px 60px rgba(0,0,0,.45); --shadow-sm:0 4px 16px rgba(0,0,0,.25);
+  } }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg:#0b0e13; --panel:#151a22; --panel2:#1b212b; --field:#0f1319; --line:#283039;
+    --text:#e7edf3; --muted:#8b97a6; --accent:#05a081; --accent2:#38bdf8; --on-accent:#04231d;
+    --accent-soft:rgba(5,160,129,.16); --ico-bg:rgba(56,189,248,.12); --card-hover:#1f2631;
+    --glass:rgba(11,14,19,.72); --glow1:rgba(56,189,248,.10); --glow2:rgba(5,160,129,.12);
+    --err:#ff8f8f; --shadow:0 20px 60px rgba(0,0,0,.45); --shadow-sm:0 4px 16px rgba(0,0,0,.25);
   }
   * { box-sizing:border-box; }
-  html, body { height:100%; }
+  /* No overscroll bounce: body is the scroller (rule 14) */
+  html { height:100%; overflow:hidden; background:var(--bg); overscroll-behavior:none; }
   body {
-    margin:0; color:var(--text);
+    height:100%; margin:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:none;
+    color:var(--text); display:flex; flex-direction:column;
     font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
     background:
-      radial-gradient(900px 500px at 50% -10%, rgba(56,189,248,.10), transparent 60%),
-      radial-gradient(700px 500px at 100% 110%, rgba(5,160,129,.12), transparent 55%),
+      radial-gradient(900px 500px at 50% -10%, var(--glow1), transparent 60%),
+      radial-gradient(700px 500px at 100% 110%, var(--glow2), transparent 55%),
       var(--bg);
+    background-attachment:fixed;
     -webkit-font-smoothing:antialiased;
   }
   .badge {
     width:64px; height:64px; margin:0 auto; border-radius:18px;
     display:grid; place-items:center; font-size:26px; color:#04231d;
-    background:linear-gradient(135deg, var(--accent), var(--accent2));
-    box-shadow:0 10px 30px rgba(5,160,129,.35);
+    background:linear-gradient(135deg, #05a081, #38bdf8);
+    box-shadow:0 10px 30px rgba(5,160,129,.30);
   }
 
-  /* ---- Sign-in ---- */
-  #signin { min-height:100dvh; display:grid; place-items:center; padding:24px; }
+  /* ---- Full-width app bar (rules 12, 19, 23) ---- */
+  .bar { position:sticky; top:0; z-index:5; flex:none; display:flex; align-items:center; gap:10px;
+    padding:10px clamp(14px,2.4vw,28px); background:transparent; }
+  .brand { display:flex; align-items:center; gap:11px; margin-right:auto; min-width:0; }
+  .brand .mark {
+    width:36px; height:36px; border-radius:11px; display:grid; place-items:center; font-size:15px; color:#04231d; flex:none;
+    background:linear-gradient(135deg, #05a081, #38bdf8);
+  }
+  .brand h1 { font-size:16px; margin:0; font-weight:650; white-space:nowrap; }
+  .brand p { margin:0; font-size:12px; color:var(--muted); white-space:nowrap; }
+  .who { display:none; align-items:center; gap:10px; color:var(--muted); font-size:13px; min-width:0; }
+  .who img { width:26px; height:26px; border-radius:50%; }
+  #who-email { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:26ch; }
+  .ghost {
+    background:transparent; border:0; color:var(--muted);
+    border-radius:999px; height:36px; padding:0 12px; cursor:pointer; font-size:13px; display:inline-flex; gap:7px; align-items:center;
+    transition:background-color .15s,color .15s;
+  }
+  .ghost:hover { color:var(--text); background:var(--accent-soft); }
+  .icon-btn { width:36px; height:36px; flex:none; border:0; border-radius:999px; display:grid; place-items:center; cursor:pointer;
+    background:var(--accent-soft); color:var(--text); font-size:15px; transition:background-color .15s; }
+  .icon-btn:hover { background:color-mix(in srgb, var(--accent) 24%, transparent); }
+  /* The switch shows the NEXT theme: moon in light, sun in dark */
+  .icon-btn .fa-sun { display:none; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .icon-btn .fa-sun { display:inline-block; } :root:not([data-theme="light"]) .icon-btn .fa-moon { display:none; } }
+  :root[data-theme="dark"] .icon-btn .fa-sun { display:inline-block; } :root[data-theme="dark"] .icon-btn .fa-moon { display:none; }
+  .cta { display:none; align-items:center; gap:8px; height:38px; padding:0 18px; border:0; border-radius:999px; cursor:pointer;
+    background:var(--accent); color:var(--on-accent); font-size:14px; font-weight:700; white-space:nowrap; line-height:1;
+    transition:background-color .15s, box-shadow .15s; }
+  .cta:hover { background:color-mix(in srgb, var(--accent) 86%, #fff); box-shadow:0 0 0 4px var(--accent-soft), 0 6px 18px var(--accent-soft); }
+  body.signed-in .who, body.signed-in .cta { display:inline-flex; }
+  .cta .sm { display:none; }
+
+  /* ---- Sign-in: single panel, centred below the bar (rule 30) ---- */
+  #signin { flex:1 0 auto; display:flex; flex-direction:column; padding:24px; }
   .signin-card {
-    width:100%; max-width:380px; text-align:center; padding:38px 34px 30px;
-    background:linear-gradient(180deg, rgba(255,255,255,.03), transparent), var(--panel);
-    border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
+    margin:auto; width:100%; max-width:380px; text-align:center; padding:38px 34px 30px;
+    background:var(--panel); border-radius:var(--radius); box-shadow:var(--shadow);
   }
   .signin-card h1 { font-size:21px; font-weight:650; margin:18px 0 6px; letter-spacing:-.01em; }
   .signin-card .sub { color:var(--muted); font-size:13.5px; margin:0 0 24px; }
@@ -72,54 +129,82 @@
   .signin-foot { margin-top:22px; color:var(--muted); font-size:12px; }
   .signin-foot i { color:var(--accent2); }
 
-  /* ---- Dashboard ---- */
-  #app { display:none; }
-  .wrap { max-width:880px; margin:0 auto; padding:26px 20px 70px; }
-  .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:22px; }
-  .brand { display:flex; align-items:center; gap:12px; }
-  .brand .mark {
-    width:38px; height:38px; border-radius:11px; display:grid; place-items:center; font-size:16px; color:#04231d;
-    background:linear-gradient(135deg, var(--accent), var(--accent2));
-  }
-  .brand h1 { font-size:17px; margin:0; font-weight:650; }
-  .brand p { margin:0; font-size:12px; color:var(--muted); }
-  .who { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:13px; }
-  .who img { width:26px; height:26px; border-radius:50%; }
-  .ghost {
-    background:transparent; border:1px solid var(--line); color:var(--muted);
-    border-radius:9px; padding:7px 12px; cursor:pointer; font-size:13px; display:inline-flex; gap:7px; align-items:center;
-  }
-  .ghost:hover { color:var(--text); border-color:var(--muted); }
+  /* ---- Dashboard: fits the screen, the app list scrolls in its own panel (rule 33) ---- */
+  #app { display:none; flex:1 1 auto; min-height:0; }
+  .dash { height:100%; width:100%; max-width:1280px; margin:0 auto; padding:14px clamp(14px,2.4vw,28px) 20px;
+    display:grid; grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr); gap:20px; min-height:0; }
+  .col { display:flex; flex-direction:column; min-height:0; }
+  .apps-scroll { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:2px 6px 8px 2px; margin-right:-6px; }
+  .side { align-self:start; }
 
   .section-label { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.08em; margin:0 2px 10px; }
-  .card { background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
+  .card { background:var(--panel2); border-radius:14px; padding:16px 18px; margin-bottom:12px; box-shadow:var(--shadow-sm);
+    transition:background-color .15s; }
+  #apps .card:hover { background:var(--card-hover); }
   .app-head { display:flex; align-items:center; gap:10px; }
   .app-head .ico { width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
-    background:rgba(56,189,248,.12); color:var(--accent2); font-size:13px; flex:none; }
+    background:var(--ico-bg); color:var(--accent2); font-size:13px; flex:none; }
   .app-head h3 { margin:0; font-size:15px; font-weight:600; }
   .app-head .id { color:var(--muted); font-size:12px; font-weight:400; margin-left:2px; }
   .count { margin-left:auto; color:var(--muted); font-size:12px; }
   .emails { margin:12px 0 0; display:flex; flex-wrap:wrap; gap:6px; }
-  .pill { background:var(--bg); border:1px solid var(--line); color:var(--text);
-    border-radius:999px; padding:4px 11px; font-size:12px; display:inline-flex; align-items:center; gap:6px; }
+  .pill { background:var(--field); color:var(--text);
+    border-radius:999px; height:26px; padding:0 11px; font-size:12px; display:inline-flex; align-items:center; gap:6px; }
   .pill i { color:var(--muted); font-size:10px; }
   .empty { color:var(--muted); font-size:13px; }
   .row { display:flex; gap:8px; margin-top:13px; flex-wrap:wrap; }
   .input-wrap { position:relative; flex:1; min-width:200px; display:flex; }
   .input-wrap i { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:13px; }
-  input { background:var(--bg); border:1px solid var(--line); color:var(--text);
+  input { background:var(--field); border:1px solid transparent; color:var(--text);
     border-radius:9px; padding:10px 12px 10px 34px; font-size:14px; width:100%; }
+  input::placeholder { color:var(--muted); }
   input:focus { outline:2px solid var(--accent2); border-color:transparent; }
   .row.plain input { padding-left:12px; }
-  button.primary { background:var(--accent); color:#04231d; border:0; font-weight:700;
-    border-radius:9px; padding:10px 16px; cursor:pointer; font-size:14px; display:inline-flex; gap:7px; align-items:center; white-space:nowrap; }
+  .side .row.plain { flex-direction:column; }
+  .side .row.plain input { min-width:0; }
+  button.primary { background:var(--accent); color:var(--on-accent); border:0; font-weight:700;
+    border-radius:9px; padding:10px 16px; cursor:pointer; font-size:14px; display:inline-flex; gap:7px; align-items:center; justify-content:center; white-space:nowrap;
+    transition:background-color .15s, box-shadow .15s; }
+  button.primary:hover:not(:disabled) { background:color-mix(in srgb, var(--accent) 86%, #fff); box-shadow:0 0 0 3px var(--accent-soft); }
   button.primary:disabled { opacity:.55; cursor:progress; }
-  .msg { font-size:13px; min-height:18px; margin:8px 2px 0; }
-  .msg.err { color:#ff8f8f; } .msg.ok { color:var(--accent2); }
-  hr { border:0; border-top:1px solid var(--line); margin:26px 0 18px; }
+  .msg { font-size:13px; min-height:18px; margin:0 2px 8px; }
+  .msg:empty { display:none; }
+  .msg.err { color:var(--err); } .msg.ok { color:var(--accent2); }
+  .how-label { margin-top:10px; }
+  .how ol { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+  .how li { display:flex; gap:10px; align-items:baseline; font-size:13.5px; color:var(--muted); }
+  .how li i { width:16px; flex:none; text-align:center; color:var(--accent2); }
+  .how code { font-size:12.5px; color:var(--text); background:var(--field); padding:1px 6px; border-radius:6px; }
+  .side .card.flash { box-shadow:0 0 0 2px var(--accent), var(--shadow-sm); }
+
+  /* Phones and short windows: natural page scroll */
+  @media (max-width:820px), (max-height:520px) {
+    .bar { background:var(--glass); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+    .dash { height:auto; grid-template-columns:1fr; }
+    .apps-scroll { overflow:visible; margin:0; padding:0; }
+  }
+  @media (max-width:640px) {
+    .brand p, #who-email, .who img, .ghost .lbl { display:none; }
+    body.signed-in .hide-sm { display:none; }
+    .cta { padding:0 14px; } .cta .lg { display:none; } .cta .sm { display:inline; }
+  }
 </style>
 </head>
 <body>
+
+<header class="bar">
+  <div class="brand">
+    <div class="mark"><i class="fa-solid fa-shield-halved"></i></div>
+    <div><h1><span class="hide-sm">sankhacooray · </span>auth</h1><p>Access control dashboard</p></div>
+  </div>
+  <div class="who">
+    <img id="who-pic" alt="" style="display:none">
+    <span id="who-email"></span>
+    <button class="ghost" id="signout" title="Sign out"><i class="fa-solid fa-right-from-bracket"></i><span class="lbl"> Sign out</span></button>
+  </div>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button>
+  <button class="cta" id="cta-register" type="button"><i class="fa-solid fa-plus"></i><span class="lg">Register an app</span><span class="sm">Register</span></button>
+</header>
 
 <div id="signin">
   <div class="signin-card">
@@ -132,35 +217,34 @@
 </div>
 
 <div id="app">
-  <div class="wrap">
-    <div class="topbar">
-      <div class="brand">
-        <div class="mark"><i class="fa-solid fa-shield-halved"></i></div>
-        <div><h1>sankhacooray · auth</h1><p>Access control dashboard</p></div>
-      </div>
-      <div class="who">
-        <img id="who-pic" alt="" style="display:none">
-        <span id="who-email"></span>
-        <button class="ghost" id="signout"><i class="fa-solid fa-right-from-bracket"></i> Sign out</button>
-      </div>
-    </div>
+  <div class="dash">
+    <section class="col">
+      <p class="section-label">Registered apps</p>
+      <p class="msg" id="msg"></p>
+      <div class="apps-scroll"><div id="apps"><p class="empty">Loading…</p></div></div>
+    </section>
 
-    <p class="section-label">Registered apps</p>
-    <div id="apps"><p class="empty">Loading…</p></div>
-    <p class="msg" id="msg"></p>
-
-    <hr>
-    <p class="section-label">Register a new app</p>
-    <div class="card">
-      <div class="row plain">
-        <input id="na-id" placeholder="app id (e.g. vitals)">
-        <input id="na-name" placeholder="display name">
+    <aside class="col side">
+      <p class="section-label">Register a new app</p>
+      <div class="card" id="register-card">
+        <div class="row plain">
+          <input id="na-id" placeholder="app id (e.g. vitals)">
+          <input id="na-name" placeholder="display name">
+        </div>
+        <div class="row plain">
+          <input id="na-emails" placeholder="allowed emails, comma-separated">
+          <button class="primary" id="na-add"><i class="fa-solid fa-plus"></i> Add app</button>
+        </div>
       </div>
-      <div class="row plain">
-        <input id="na-emails" placeholder="allowed emails, comma-separated">
-        <button class="primary" id="na-add"><i class="fa-solid fa-plus"></i> Add app</button>
+      <p class="section-label how-label">How an app uses it</p>
+      <div class="card how">
+        <ol>
+          <li><i class="fa-brands fa-google"></i><span>The site signs its visitor in with Google.</span></li>
+          <li><i class="fa-solid fa-key"></i><span>It trades the ID token at <code>/exec?app=&lt;id&gt;</code> for a short-lived token.</span></li>
+          <li><i class="fa-solid fa-user-check"></i><span>Only emails allowed for that app above get one.</span></li>
+        </ol>
       </div>
-    </div>
+    </aside>
   </div>
 </div>
 
@@ -186,6 +270,7 @@
       $("#who-email").textContent = d.admin || "";
       $("#signin").style.display = "none";
       $("#app").style.display = "block";
+      document.body.classList.add("signed-in");
       render(d.apps);
     }).catch(() => { $("#signin-msg").textContent = "Network error. Try again."; });
   }
@@ -202,6 +287,28 @@
   $("#signout").addEventListener("click", () => {
     try { google.accounts.id.disableAutoSelect(); } catch (e) {}
     location.reload();
+  });
+
+  // --- theme switch (UI only): shows the next theme, remembered as sc-theme ---
+  (function () {
+    const r = document.documentElement, b = $("#theme-toggle"), mq = matchMedia("(prefers-color-scheme: dark)");
+    const eff = () => { const a = r.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : (mq.matches ? "dark" : "light"); };
+    const label = () => { const t = "Switch to " + (eff() === "dark" ? "light" : "dark") + " theme"; b.setAttribute("aria-label", t); b.title = t; };
+    b.addEventListener("click", () => {
+      const n = eff() === "dark" ? "light" : "dark";
+      try { localStorage.setItem("sc-theme", n); } catch (e) {}
+      r.setAttribute("data-theme", n); label();
+    });
+    try { mq.addEventListener("change", label); } catch (e) {}
+    label();
+  })();
+
+  // App-bar CTA: jump to the register form.
+  $("#cta-register").addEventListener("click", () => {
+    const c = $("#register-card");
+    c.scrollIntoView({ behavior: "smooth", block: "center" });
+    $("#na-id").focus({ preventScroll: true });
+    c.classList.add("flash"); setTimeout(() => c.classList.remove("flash"), 900);
   });
 
   // --- dashboard ---
